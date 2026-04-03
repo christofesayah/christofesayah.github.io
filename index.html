@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud ERP Data Models</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <header class="hero">
+      <p class="kicker">LAU | ECE Department | COE416</p>
+      <h1>Cloud ERP System Visual Data Models</h1>
+      <p class="subtitle">
+        A simple and clear gallery of module diagrams from the SRS, showing each
+        module ER view and relational schema side by side.
+      </p>
+    </header>
+
+    <main class="container" id="modules-container"></main>
+
+    <template id="module-template">
+      <section class="module-card reveal">
+        <div class="module-heading">
+          <h2 class="module-name"></h2>
+          <span class="module-tag">SME ERP Module</span>
+        </div>
+
+        <div class="diagram-grid">
+          <article class="diagram-panel">
+            <h3>ER Diagram</h3>
+            <button class="image-button" type="button" data-kind="module">
+              <img alt="" loading="lazy" />
+            </button>
+          </article>
+
+          <article class="diagram-panel">
+            <h3>Relational Model</h3>
+            <button class="image-button" type="button" data-kind="relational">
+              <img alt="" loading="lazy" />
+            </button>
+          </article>
+        </div>
+      </section>
+    </template>
+
+    <dialog id="preview-modal" class="preview-modal">
+      <div class="modal-topbar">
+        <div class="zoom-controls" aria-label="Zoom controls">
+          <button id="zoom-out" class="zoom-btn" type="button" aria-label="Zoom out">-</button>
+          <button id="zoom-reset" class="zoom-btn" type="button" aria-label="Reset zoom">100%</button>
+          <button id="zoom-in" class="zoom-btn" type="button" aria-label="Zoom in">+</button>
+        </div>
+        <form method="dialog" class="modal-close-wrap">
+          <button class="close-btn" aria-label="Close preview">Close</button>
+        </form>
+      </div>
+      <figure class="modal-figure">
+        <div class="modal-image-wrap" id="modal-image-wrap">
+          <img id="modal-image" alt="Diagram preview" />
+        </div>
+        <figcaption id="modal-caption"></figcaption>
+      </figure>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
